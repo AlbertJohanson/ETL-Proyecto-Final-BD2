@@ -23,7 +23,7 @@ WORLD_BANK_INDICATORS = {
 # WHO Global Health Observatory — Incidencia de tuberculosis (por 100,000 hab.)
 WHO_INDICATOR = "MDG_0000000020"
 
-
+# Metodo que se encarga de obtener los datos de la API del banco mundial
 def fetch_world_bank(indicator: str) -> list:
     url = f"https://api.worldbank.org/v2/country/all/indicator/{indicator}"
     params = {"format": "json", "per_page": 20000}
@@ -31,7 +31,7 @@ def fetch_world_bank(indicator: str) -> list:
     response.raise_for_status()
     return response.json()
 
-
+# Metodo que se encarga de obtener los datos de la WHO es una api gratuita que nos permite traer datos de otras enfemadades no solo COVID-190
 def fetch_who(indicator: str) -> dict:
     url = f"https://ghoapi.azureedge.net/api/{indicator}"
     response = requests.get(url, timeout=REQUEST_TIMEOUT)
